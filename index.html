@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгебраические выражения — Математика 6–7 класс</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+  :root {
+    --bg:          #0f1117;
+    --bg2:         #161b27;
+    --surface:     #1e2535;
+    --surface2:    #252d40;
+    --surface3:    #2d374f;
+    --border:      #2e3a52;
+    --primary:     #38bdf8;
+    --primary-dim: #1e3a4a;
+    --accent:      #fb7185;
+    --accent-dim:  #3d1a22;
+    --green:       #34d399;
+    --green-dim:   #0d3027;
+    --yellow:      #fbbf24;
+    --yellow-dim:  #332400;
+    --purple:      #a78bfa;
+    --purple-dim:  #241b3d;
+    --text:        #e2e8f0;
+    --text-muted:  #64748b;
+    --text-dim:    #94a3b8;
+    --shadow:      0 4px 24px rgba(0,0,0,.4);
+    --shadow-lg:   0 8px 48px rgba(0,0,0,.6);
+    --radius:      18px;
+    --radius-sm:   10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-strip { height: 3px; background: var(--surface2); position: sticky; top: 0; z-index: 200; }
+  .progress-strip-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--purple), var(--accent));
+    width: 0%; transition: width .5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 52px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(56,189,248,.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 80% 30%, rgba(167,139,250,.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 5px 16px; border-radius: 30px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--primary); margin-bottom: 18px;
+  }
+  .header-chip::before { content: '◆'; font-size: 8px; }
+  header h1 {
+    font-size: clamp(30px, 6vw, 52px);
+    font-weight: 900; letter-spacing: -2px;
+    background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1; margin-bottom: 10px;
+  }
+  header p {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: var(--text-dim); font-weight: 500; max-width: 600px; margin: 0 auto;
+  }
+
+  .student-form {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    justify-content: center; margin-top: 28px; position: relative;
+  }
+  .student-form input {
+    padding: 13px 22px;
+    background: var(--surface2); border: 1.5px solid var(--border);
+    border-radius: 50px; font-family: 'Outfit', sans-serif;
+    font-size: 15px; font-weight: 500; color: var(--text);
+    outline: none; width: 200px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .student-form input::placeholder { color: var(--text-muted); }
+  .student-form input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(56,189,248,.12);
+  }
+
+  /* ── MAIN ── */
+  main { max-width: 880px; margin: 0 auto; padding: 36px 16px 0; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 800; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--text-muted);
+    margin: 36px 0 12px 2px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 2px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    border-radius: 1px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    animation: fadeUp .5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .card:nth-child(2){animation-delay:.06s}
+  .card:nth-child(3){animation-delay:.12s}
+  .card:nth-child(4){animation-delay:.18s}
+  .card:nth-child(5){animation-delay:.24s}
+  .card:nth-child(6){animation-delay:.30s}
+  .card:nth-child(7){animation-delay:.36s}
+  .card:nth-child(8){animation-delay:.42s}
+
+  /* ── CARD HEADER ── */
+  .card-hd {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 22px; cursor: pointer; user-select: none;
+  }
+  .card-hd.static { cursor: default; }
+  .card-icon {
+    width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .card-title { font-size: 19px; font-weight: 800; color: var(--text); }
+  .card-sub   { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 3px; }
+  .toggle-btn {
+    margin-left: auto; width: 32px; height: 32px;
+    border-radius: 8px; background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: transform .3s, background .2s; flex-shrink: 0;
+  }
+  .collapsed .toggle-btn { transform: rotate(-90deg); }
+
+  /* ── COLLAPSIBLE ── */
+  .collapsible { overflow: hidden; transition: max-height .45s cubic-bezier(.4,0,.2,1); }
+
+  /* ── THEORY ── */
+  .def-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px; margin-bottom: 14px;
+    position: relative; overflow: hidden;
+  }
+  .def-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .def-card.blue::before  { background: var(--primary); }
+  .def-card.purple::before{ background: var(--purple); }
+  .def-card.pink::before  { background: var(--accent); }
+
+  .def-title {
+    font-size: 13px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .8px; margin-bottom: 8px;
+  }
+  .def-card.blue   .def-title { color: var(--primary); }
+  .def-card.purple .def-title { color: var(--purple); }
+  .def-card.pink   .def-title { color: var(--accent); }
+  .def-body { font-size: 14px; line-height: 1.75; color: var(--text-dim); }
+
+  .code { font-family: 'Fira Code', monospace; font-size: 13px; }
+  .tag-blue   { background: var(--primary-dim); color: var(--primary); padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+  .tag-purple { background: var(--purple-dim);  color: var(--purple);  padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+  .tag-green  { background: var(--green-dim);   color: var(--green);   padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+  .tag-yellow { background: var(--yellow-dim);  color: var(--yellow);  padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+  .tag-pink   { background: var(--accent-dim);  color: var(--accent);  padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+
+  .example-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 18px 20px;
+    margin-top: 12px; margin-bottom: 10px;
+  }
+  .ex-label { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .ex-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .ex-dot {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    background: var(--surface3); display: flex; align-items: center;
+    justify-content: center; font-size: 11px; font-weight: 800; color: var(--primary); margin-top: 1px;
+  }
+  .ex-txt { font-size: 14px; line-height: 1.65; color: var(--text-dim); }
+  .result-pill {
+    display: inline-block; margin-top: 8px;
+    background: var(--green-dim); border: 1px solid rgba(52,211,153,.25);
+    border-radius: 8px; padding: 8px 16px;
+    font-family: 'Fira Code', monospace; font-size: 14px;
+    font-weight: 600; color: var(--green);
+  }
+
+  /* ── MATCHING ── */
+  .match-item {
+    display: grid; grid-template-columns: 1fr 28px 1fr;
+    align-items: center; gap: 10px; margin-bottom: 12px;
+  }
+  .match-expr {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 16px;
+    font-family: 'Fira Code', monospace; font-size: 14px;
+    font-weight: 500; color: var(--text); text-align: center;
+  }
+  .match-arrow { text-align: center; color: var(--text-muted); font-size: 18px; }
+  .match-select {
+    font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600;
+    padding: 11px 14px; border-radius: var(--radius-sm);
+    background: var(--surface2); border: 1.5px solid var(--border);
+    color: var(--text); cursor: pointer; outline: none; width: 100%;
+    transition: border-color .2s, box-shadow .2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .match-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+  .match-select.ok   { border-color: var(--green);  background: var(--green-dim); color: var(--green); }
+  .match-select.err  { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 26px; border-radius: 50px;
+    font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700;
+    border: none; cursor: pointer;
+    transition: transform .15s, box-shadow .15s, opacity .15s;
+  }
+  .btn:hover   { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+  .btn:active  { transform: scale(.97); }
+  .btn-primary { background: var(--primary); color: #0a1a26; }
+  .btn-accent  { background: var(--accent);  color: #1a0009; }
+  .btn-green   { background: var(--green);   color: #042218; }
+  .btn-purple  { background: var(--purple);  color: #130a2e; }
+  .btn-ghost   {
+    background: transparent; color: var(--text-dim);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+  /* ── QUIZ ── */
+  .quiz-q { margin-bottom: 30px; }
+  .quiz-q-text { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    padding: 12px 18px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2); color: var(--text-dim);
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: border-color .2s, background .2s, transform .15s, color .2s;
+  }
+  .quiz-opt:hover:not(.locked) {
+    border-color: var(--primary); background: var(--primary-dim);
+    color: var(--primary); transform: translateX(5px);
+  }
+  .quiz-opt.ok   { border-color: var(--green);  background: var(--green-dim);  color: var(--green);  }
+  .quiz-opt.err  { border-color: var(--accent);  background: var(--accent-dim);  color: var(--accent);  }
+  .quiz-opt.locked { cursor: not-allowed; }
+  .quiz-fb {
+    margin-top: 10px; padding: 10px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 600; display: none;
+  }
+  .quiz-fb.show { display: block; }
+  .quiz-fb.ok   { background: var(--green-dim);  color: var(--green);  border-left: 3px solid var(--green); }
+  .quiz-fb.err  { background: var(--accent-dim); color: var(--accent); border-left: 3px solid var(--accent); }
+
+  /* ── PRACTICE ── */
+  .prac-item { margin-bottom: 26px; }
+  .prac-badge {
+    display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; padding: 3px 12px; border-radius: 20px;
+    background: var(--primary-dim); color: var(--primary); margin-bottom: 8px;
+  }
+  .prac-q { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+  .input-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .ans-input {
+    padding: 11px 18px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2); color: var(--text);
+    font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 500;
+    outline: none; flex: 1; min-width: 160px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .ans-input::placeholder { color: var(--text-muted); font-family: 'Outfit', sans-serif; }
+  .ans-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+  .ans-input.ok  { border-color: var(--green);  background: var(--green-dim);  color: var(--green); }
+  .ans-input.err { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
+  .inline-fb {
+    font-size: 13px; font-weight: 600; margin-top: 8px;
+    padding: 8px 14px; border-radius: 8px; display: none;
+  }
+  .inline-fb.show { display: block; }
+  .inline-fb.ok   { background: var(--green-dim);  color: var(--green);  }
+  .inline-fb.err  { background: var(--accent-dim); color: var(--accent); }
+
+  /* ── ERROR BLOCK ── */
+  .err-expr {
+    font-family: 'Fira Code', monospace; font-size: 20px; font-weight: 600;
+    background: var(--yellow-dim); border: 1px solid rgba(251,191,36,.25);
+    border-radius: var(--radius-sm); padding: 18px 24px;
+    color: var(--yellow); text-align: center; margin-bottom: 20px;
+  }
+  .err-opts { display: flex; flex-direction: column; gap: 9px; }
+  .err-opt {
+    padding: 13px 18px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2); color: var(--text-dim);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    transition: border-color .2s, background .2s, transform .15s, color .2s;
+  }
+  .err-opt:hover:not(.locked) {
+    border-color: var(--yellow); background: var(--yellow-dim);
+    color: var(--yellow); transform: translateX(5px);
+  }
+  .err-opt.ok   { border-color: var(--green);  background: var(--green-dim);  color: var(--green);  }
+  .err-opt.err  { border-color: var(--accent);  background: var(--accent-dim);  color: var(--accent);  }
+  .err-opt.locked { cursor: not-allowed; }
+  .err-expl {
+    margin-top: 16px; padding: 16px 18px;
+    background: var(--surface2); border-left: 3px solid var(--primary);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 14px; line-height: 1.7; color: var(--text-dim); display: none;
+  }
+  .err-expl.show { display: block; }
+
+  /* ── MINI TASK ── */
+  .mini-task-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 22px;
+    font-size: 15px; line-height: 1.85; color: var(--text-dim); margin-bottom: 18px;
+  }
+  .mini-task-box strong { color: var(--primary); }
+  .mini-task-box .math-inline {
+    font-family: 'Fira Code', monospace;
+    background: var(--surface2); padding: 2px 8px; border-radius: 5px;
+    color: var(--text); font-size: 13px;
+  }
+
+  /* ── SCORE ── */
+  .score-wrap { text-align: center; padding: 24px 16px 10px; }
+  .score-ring {
+    width: 150px; height: 150px; border-radius: 50%;
+    background: conic-gradient(var(--primary) 0%, var(--purple) 50%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px; position: relative;
+    box-shadow: 0 0 48px rgba(56,189,248,.2);
+  }
+  .score-ring::before {
+    content: ''; position: absolute; inset: 8px;
+    border-radius: 50%; background: var(--surface);
+  }
+  .score-inner { position: relative; z-index: 1; }
+  .score-n   { font-size: 40px; font-weight: 900; color: var(--text); line-height: 1; }
+  .score-d   { font-size: 15px; color: var(--text-muted); font-weight: 600; }
+  .score-bar {
+    height: 8px; background: var(--surface2); border-radius: 4px;
+    overflow: hidden; max-width: 340px; margin: 0 auto 18px;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 4px; width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--purple), var(--accent));
+    transition: width 1.2s cubic-bezier(.4,0,.2,1);
+  }
+  .score-msg { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .score-sub { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+  .score-who { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+  /* ── REFLECTION ── */
+  .emoji-row { display: flex; justify-content: center; gap: 16px; margin-top: 10px; }
+  .emoji-btn {
+    font-size: 38px; padding: 16px 22px;
+    background: var(--surface2); border: 1.5px solid var(--border);
+    border-radius: var(--radius); cursor: pointer;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    line-height: 1; font-family: sans-serif;
+  }
+  .emoji-btn:hover { transform: scale(1.14); border-color: var(--primary); box-shadow: 0 0 24px rgba(56,189,248,.2); }
+  .emoji-btn.picked { border-color: var(--primary); background: var(--primary-dim); transform: scale(1.1); }
+  .refl-msg { text-align: center; margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--primary); min-height: 24px; }
+
+  /* ── SCORE HIDDEN ── */
+  #scoreSection { display: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 580px) {
+    .match-item { grid-template-columns: 1fr; }
+    .match-arrow { display: none; }
+    .card { padding: 18px 14px; }
+    .emoji-btn { padding: 12px 16px; font-size: 30px; }
+    .score-ring { width: 120px; height: 120px; }
+    .score-n { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-strip"><div class="progress-strip-fill" id="prog"></div></div>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-chip">6–7 класс · Алгебра</div>
+  <h1>Математика</h1>
+  <p>Алгебраические выражения. Переменные. Алгебраическая сумма</p>
+  <div class="student-form">
+    <input type="text" id="sName"  placeholder="Ваше имя"           maxlength="30">
+    <input type="text" id="sClass" placeholder="Класс (напр. 6Б)"   maxlength="10">
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ THEORY ═══ -->
+<div class="section-label">📖 Теория</div>
+<div class="card" id="theoryCard">
+  <div class="card-hd" onclick="toggle('theoryBody','theoryCard')">
+    <div class="card-icon" style="background:#1e2d3d;">📚</div>
+    <div>
+      <div class="card-title">Теория</div>
+      <div class="card-sub">Нажми, чтобы развернуть или свернуть</div>
+    </div>
+    <div class="toggle-btn">▾</div>
+  </div>
+  <div class="collapsible" id="theoryBody" style="max-height:3000px;">
+
+    <div class="def-card blue">
+      <div class="def-title">Алгебраическое выражение</div>
+      <div class="def-body">
+        <strong style="color:var(--text)">Алгебраическое выражение</strong> — это запись, составленная из
+        <span class="tag-blue">чисел</span>, <span class="tag-purple">переменных</span> (букв) и
+        <span class="tag-green">знаков действий</span> (+, −, ·, ÷).<br><br>
+        Примеры: <span class="code tag-blue">3x + 5</span>, <span class="code tag-blue">2a − b</span>,
+        <span class="code tag-blue">y² + 4y − 7</span>.<br>
+        Просто число, например <span class="code">12</span>, — <em>числовое</em> выражение. Если есть буква — <em>алгебраическое</em>.
+      </div>
+    </div>
+
+    <div class="def-card purple">
+      <div class="def-title">Переменная</div>
+      <div class="def-body">
+        <strong style="color:var(--text)">Переменная</strong> — это буква в алгебраическом выражении, которая может принимать <span class="tag-purple">разные числовые значения</span>.<br><br>
+        В выражении <span class="code tag-purple">5x − 2y + 3</span>:
+        переменные — <span class="tag-purple">x</span> и <span class="tag-purple">y</span>,
+        число <span class="tag-green">3</span> — <em>свободный член</em> (константа).<br>
+        При <span class="code">x = 4, y = 1</span> получаем: <span class="code tag-green">5·4 − 2·1 + 3 = 21</span>.
+      </div>
+    </div>
+
+    <div class="def-card pink">
+      <div class="def-title">Алгебраическая сумма</div>
+      <div class="def-body">
+        <strong style="color:var(--text)">Алгебраическая сумма</strong> — это сумма слагаемых, среди которых могут быть <span class="tag-pink">отрицательные</span>. По сути, это запись всего выражения через сложение (вычитание считается сложением с противоположным числом).<br><br>
+        Например: <span class="code">3a − 7b + 2</span> = <span class="code tag-pink">3a + (−7b) + 2</span> — алгебраическая сумма трёх слагаемых.
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="example-card">
+        <div class="ex-label">Пример 1 — вычисление при заданных значениях</div>
+        <div class="ex-row"><div class="ex-dot">1</div>
+          <div class="ex-txt">Дано выражение <span class="code tag-blue">2x + 3y</span>. Найди его значение при <span class="code">x = 5, y = 2</span>.</div></div>
+        <div class="ex-row"><div class="ex-dot">2</div>
+          <div class="ex-txt">Подставляем: <span class="code">2·<span class="tag-purple">5</span> + 3·<span class="tag-purple">2</span></span></div></div>
+        <div class="ex-row"><div class="ex-dot">3</div>
+          <div class="ex-txt">Считаем: <span class="code">10 + 6</span></div></div>
+        <div class="result-pill">2x + 3y = 16</div>
+      </div>
+
+      <div class="example-card">
+        <div class="ex-label">Пример 2 — запись словесного условия выражением</div>
+        <div class="ex-row"><div class="ex-dot">1</div>
+          <div class="ex-txt">«В два раза больше числа <span class="tag-yellow">n</span>, уменьшенного на <span class="tag-green">7</span>»</div></div>
+        <div class="ex-row"><div class="ex-dot">2</div>
+          <div class="ex-txt">«В два раза больше» → умножаем на 2: <span class="code">2 · n = 2n</span></div></div>
+        <div class="ex-row"><div class="ex-dot">3</div>
+          <div class="ex-txt">«Уменьшенного на 7» → вычитаем 7</div></div>
+        <div class="result-pill">2n − 7</div>
+      </div>
+
+      <div class="example-card">
+        <div class="ex-label">Пример 3 — алгебраическая сумма как сложение</div>
+        <div class="ex-row"><div class="ex-dot">1</div>
+          <div class="ex-txt">Выражение <span class="code tag-pink">4a − 5 + b</span> — алгебраическая сумма</div></div>
+        <div class="ex-row"><div class="ex-dot">2</div>
+          <div class="ex-txt">Слагаемые: <span class="tag-blue">4a</span>, <span class="tag-pink">−5</span>, <span class="tag-purple">b</span></div></div>
+        <div class="ex-row"><div class="ex-dot">3</div>
+          <div class="ex-txt">Переменные: <span class="tag-purple">a</span> и <span class="tag-purple">b</span>. Свободный член: <span class="tag-green">−5</span></div></div>
+        <div class="result-pill">Три слагаемых, две переменные</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ MATCHING ═══ -->
+<div class="section-label">🔗 Соответствие</div>
+<div class="card">
+  <div class="card-hd static">
+    <div class="card-icon" style="background:#241b3d;">🔗</div>
+    <div>
+      <div class="card-title">Блок «Соответствие»</div>
+      <div class="card-sub">Сопоставь каждое выражение с его правильным описанием</div>
+    </div>
+  </div>
+  <div id="matchGrid"></div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkMatch()">✅ Проверить</button>
+    <button class="btn btn-ghost"   onclick="resetMatch()">🔄 Сбросить</button>
+  </div>
+  <div class="inline-fb" id="matchFb"></div>
+</div>
+
+<!-- ═══ EXPRESS TEST ═══ -->
+<div class="section-label">⚡ Экспресс-тест</div>
+<div class="card">
+  <div class="card-hd static">
+    <div class="card-icon" style="background:#332400;">⚡</div>
+    <div>
+      <div class="card-title">Экспресс-тест</div>
+      <div class="card-sub">Выбери ответ — сразу узнаешь результат</div>
+    </div>
+  </div>
+  <div id="quizWrap"></div>
+</div>
+
+<!-- ═══ PRACTICE ═══ -->
+<div class="section-label">✏️ Практика</div>
+<div class="card">
+  <div class="card-hd static">
+    <div class="card-icon" style="background:#0d3027;">✏️</div>
+    <div>
+      <div class="card-title">Практика</div>
+      <div class="card-sub">Введи ответ и нажми «Проверить»</div>
+    </div>
+  </div>
+  <div id="pracWrap"></div>
+</div>
+
+<!-- ═══ FIND THE ERROR ═══ -->
+<div class="section-label">🐛 Найди ошибку</div>
+<div class="card">
+  <div class="card-hd static">
+    <div class="card-icon" style="background:#3d1a22;">🐛</div>
+    <div>
+      <div class="card-title">Найди ошибку</div>
+      <div class="card-sub">Ученик составил выражение — где ошибка?</div>
+    </div>
+  </div>
+  <p style="font-size:14px;color:var(--text-muted);font-weight:500;margin-bottom:14px;">
+    Условие: «Катя старше Маши на <strong>k</strong> лет. Маше <strong>m</strong> лет. Сколько лет Кате?»<br>
+    Ученик написал:
+  </p>
+  <div class="err-expr">Катя = k − m</div>
+  <p style="font-size:15px;font-weight:700;margin-bottom:14px;">В чём ошибка?</p>
+  <div class="err-opts" id="errOpts">
+    <div class="err-opt" onclick="checkErr(this,false)">А) Ошибки нет, выражение составлено верно</div>
+    <div class="err-opt" onclick="checkErr(this,false)">Б) Нужно было написать k · m (произведение)</div>
+    <div class="err-opt" onclick="checkErr(this,true)">В) Если Катя <em>старше</em> на k, то надо прибавлять: Катя = m + k</div>
+    <div class="err-opt" onclick="checkErr(this,false)">Г) Переменные нельзя складывать — нужно число</div>
+  </div>
+  <div class="err-expl" id="errExpl"></div>
+</div>
+
+<!-- ═══ MINI TASK ═══ -->
+<div class="section-label">🌟 Мини-задача</div>
+<div class="card">
+  <div class="card-hd static">
+    <div class="card-icon" style="background:#1a0830;">🌟</div>
+    <div>
+      <div class="card-title">Мини-задача</div>
+      <div class="card-sub">Составь алгебраическое выражение по условию</div>
+    </div>
+  </div>
+  <div class="mini-task-box">
+    В магазине цена одной тетради равна <strong>x</strong> рублей, а ручка стоит на <strong>5</strong> рублей дороже тетради.<br>
+    Ваня купил <strong>3 тетради</strong> и <strong>2 ручки</strong>.<br><br>
+    Составь выражение для <strong>общей стоимости покупки</strong>.<br>
+    <small style="color:var(--text-muted);">Подсказка: цена ручки = <span class="math-inline">x + 5</span>. Общая стоимость = 3·(тетрадь) + 2·(ручка).</small>
+  </div>
+  <div class="input-row">
+    <input class="ans-input" type="text" id="miniInp" placeholder="Например: 5x + 10">
+    <button class="btn btn-accent" onclick="checkMini()">Проверить</button>
+  </div>
+  <div class="inline-fb" id="miniFb"></div>
+</div>
+
+<!-- ═══ SCORE ═══ -->
+<div class="section-label">🏆 Итог</div>
+<div class="card">
+  <div style="text-align:center;">
+    <button class="btn btn-purple" style="font-size:16px;padding:16px 40px;" onclick="showScore()">
+      🏆 Подсчитать баллы
+    </button>
+  </div>
+  <div id="scoreSection">
+    <div class="score-wrap">
+      <div class="score-ring">
+        <div class="score-inner">
+          <div class="score-n" id="scoreN">0</div>
+          <div class="score-d">из 10</div>
+        </div>
+      </div>
+      <div class="score-bar"><div class="score-bar-fill" id="scoreBar"></div></div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <div class="score-sub" id="scoreSub"></div>
+      <div class="score-who" id="scoreWho"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ REFLECTION ═══ -->
+<div class="section-label">💭 Рефлексия</div>
+<div class="card">
+  <div class="card-hd static">
+    <div class="card-icon" style="background:#1e2535;">💭</div>
+    <div>
+      <div class="card-title">Рефлексия</div>
+      <div class="card-sub">Как ты оцениваешь урок?</div>
+    </div>
+  </div>
+  <div class="emoji-row">
+    <div class="emoji-btn" onclick="pickEmoji(this,'Отлично! Тема освоена на пять! 🎉')">😊</div>
+    <div class="emoji-btn" onclick="pickEmoji(this,'Нормально. Повтори теорию ещё раз! 📖')">😐</div>
+    <div class="emoji-btn" onclick="pickEmoji(this,'Не расстраивайся — попробуй снова! 💪')">😞</div>
+  </div>
+  <div class="refl-msg" id="reflMsg"></div>
+</div>
+
+</main>
+
+<script>
+// ═══════════════════════════════════════════
+//  SCORE
+// ═══════════════════════════════════════════
+const pts = { match:0, quiz:[0,0,0], prac:[0,0,0], err:0, mini:0 };
+
+function total() {
+  return pts.match + pts.quiz.reduce((a,b)=>a+b,0)
+       + pts.prac.reduce((a,b)=>a+b,0) + pts.err + pts.mini;
+}
+function updateProg() {
+  document.getElementById('prog').style.width = (total()/10*100)+'%';
+}
+
+// ═══════════════════════════════════════════
+//  TOGGLE THEORY
+// ═══════════════════════════════════════════
+function toggle(bodyId, cardId) {
+  const body = document.getElementById(bodyId);
+  const card = document.getElementById(cardId);
+  const btn  = card.querySelector('.toggle-btn');
+  if (body.style.maxHeight === '0px') {
+    body.style.maxHeight = '3000px';
+    btn.style.transform = '';
+  } else {
+    body.style.maxHeight = '0px';
+    btn.style.transform = 'rotate(-90deg)';
+  }
+}
+
+// ═══════════════════════════════════════════
+//  MATCHING
+// ═══════════════════════════════════════════
+const matchData = [
+  { expr:'3x + 2',          correct:'Алгебраическое выражение с одной переменной' },
+  { expr:'15 − 7',          correct:'Числовое выражение (нет переменных)' },
+  { expr:'4a − 2b + 1',     correct:'Алгебраическая сумма трёх слагаемых' },
+  { expr:'n · (n + 5)',      correct:'Произведение, содержащее переменную n' },
+];
+const matchOpts = [
+  'Алгебраическое выражение с одной переменной',
+  'Числовое выражение (нет переменных)',
+  'Алгебраическая сумма трёх слагаемых',
+  'Произведение, содержащее переменную n',
+  'Разность двух переменных',
+  'Сумма двух одночленов',
+];
+
+function buildMatch() {
+  const g = document.getElementById('matchGrid');
+  g.innerHTML = '';
+  matchData.forEach((d,i) => {
+    const shuffled = [...matchOpts].sort(()=>Math.random()-.5);
+    const row = document.createElement('div');
+    row.className = 'match-item';
+    row.innerHTML = `
+      <div class="match-expr">${d.expr}</div>
+      <div class="match-arrow">→</div>
+      <select class="match-select" id="ms${i}">
+        <option value="">— выбери —</option>
+        ${shuffled.map(o=>`<option value="${o}">${o}</option>`).join('')}
+      </select>`;
+    g.appendChild(row);
+  });
+}
+
+function checkMatch() {
+  let ok = 0;
+  matchData.forEach((d,i) => {
+    const sel = document.getElementById(`ms${i}`);
+    sel.classList.remove('ok','err');
+    if (!sel.value) return;
+    if (sel.value === d.correct) { sel.classList.add('ok'); ok++; }
+    else                          { sel.classList.add('err'); }
+  });
+  pts.match = ok >= 3 ? 2 : ok >= 2 ? 1 : 0;
+  const fb = document.getElementById('matchFb');
+  fb.className = 'inline-fb show ' + (ok===4?'ok':'err');
+  fb.textContent = ok===4
+    ? `✅ Все 4 верно! +2 балла`
+    : `⚠️ Верно ${ok} из 4. Попробуй снова!`;
+  updateProg();
+}
+
+function resetMatch() {
+  buildMatch();
+  pts.match = 0;
+  const fb = document.getElementById('matchFb');
+  fb.className = 'inline-fb';
+  updateProg();
+}
+
+// ═══════════════════════════════════════════
+//  QUIZ
+// ═══════════════════════════════════════════
+const quizData = [
+  {
+    q:'1. Что такое переменная в алгебраическом выражении?',
+    opts:[
+      'Знак арифметического действия',
+      'Буква, которая может принимать разные числовые значения',
+      'Число, которое не изменяется',
+      'Любой символ в выражении'
+    ],
+    ans:1,
+    fb:'✅ Верно! Переменная — буква, значение которой может меняться.'
+  },
+  {
+    q:'2. Что входит в алгебраическое выражение?',
+    opts:[
+      'Только цифры и знаки',
+      'Только буквы',
+      'Числа, переменные (буквы) и знаки действий',
+      'Только переменные'
+    ],
+    ans:2,
+    fb:'✅ Правильно! В алгебраическом выражении могут быть числа, буквы и знаки действий.'
+  },
+  {
+    q:'3. Какое из выражений является алгебраической суммой?',
+    opts:[
+      '5 · 3',
+      '48 ÷ 6',
+      '2x − 7 + y',
+      '12'
+    ],
+    ans:2,
+    fb:'✅ Верно! «2x − 7 + y» — алгебраическая сумма трёх слагаемых с переменными x и y.'
+  }
+];
+
+function buildQuiz() {
+  const w = document.getElementById('quizWrap');
+  w.innerHTML = '';
+  quizData.forEach((q,qi) => {
+    const d = document.createElement('div');
+    d.className = 'quiz-q';
+    d.innerHTML = `
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((o,oi)=>`<div class="quiz-opt" onclick="answerQuiz(${qi},${oi},this)">${o}</div>`).join('')}
+      </div>
+      <div class="quiz-fb" id="qfb${qi}"></div>`;
+    w.appendChild(d);
+  });
+}
+
+function answerQuiz(qi,oi,el) {
+  const parent = el.closest('.quiz-opts');
+  if (parent.querySelector('.locked')) return;
+  parent.querySelectorAll('.quiz-opt').forEach(o=>o.classList.add('locked'));
+  const q  = quizData[qi];
+  const fb = document.getElementById(`qfb${qi}`);
+  if (oi === q.ans) {
+    el.classList.add('ok');
+    fb.className = 'quiz-fb show ok';
+    fb.textContent = q.fb;
+    pts.quiz[qi] = 1;
+  } else {
+    el.classList.add('err');
+    parent.querySelectorAll('.quiz-opt')[q.ans].classList.add('ok');
+    fb.className = 'quiz-fb show err';
+    fb.textContent = '❌ Неверно. ' + q.fb;
+    pts.quiz[qi] = 0;
+  }
+  updateProg();
+}
+
+// ═══════════════════════════════════════════
+//  PRACTICE
+// ═══════════════════════════════════════════
+const pracData = [
+  {
+    badge: 'Задание 1',
+    q: 'Перечисли все переменные в выражении: <span style="font-family:\'Fira Code\',monospace;color:var(--primary)">5a − 3b + c + 10</span><br><small style="color:var(--text-muted)">Запиши через запятую, например: a, b</small>',
+    hint: 'Ищи все буквы в выражении',
+    answers: ['a, b, c','a,b,c']
+  },
+  {
+    badge: 'Задание 2',
+    q: 'Запиши выражение: «Сумма утроенного числа <strong>n</strong> и числа <strong>7</strong>»',
+    hint: '«Утроенное» — умножить на 3',
+    answers: ['3n + 7','3n+7','7 + 3n','7+3n']
+  },
+  {
+    badge: 'Задание 3',
+    q: 'Вычисли значение алгебраической суммы <span style="font-family:\'Fira Code\',monospace;color:var(--primary)">4x − 3 + x</span> при <strong>x = 2</strong>',
+    hint: 'Сначала подставь x=2, затем посчитай',
+    answers: ['7']
+  }
+];
+
+function buildPrac() {
+  const w = document.getElementById('pracWrap');
+  w.innerHTML = '';
+  pracData.forEach((t,i) => {
+    const d = document.createElement('div');
+    d.className = 'prac-item';
+    d.innerHTML = `
+      <div class="prac-badge">${t.badge}</div>
+      <div class="prac-q">${t.q}</div>
+      <div class="input-row">
+        <input class="ans-input" type="text" id="pi${i}" placeholder="Твой ответ...">
+        <button class="btn btn-green" onclick="checkPrac(${i})">Проверить</button>
+      </div>
+      <div class="inline-fb" id="pfb${i}"></div>`;
+    w.appendChild(d);
+  });
+}
+
+function norm(s) {
+  return s.trim().toLowerCase()
+    .replace(/\s+/g,'').replace(/−/g,'-').replace(/х/g,'x').replace(/а/g,'a')
+    .replace(/в/g,'b').replace(/с/g,'c').replace(/n/g,'n');
+}
+
+function checkPrac(i) {
+  const inp = document.getElementById(`pi${i}`);
+  const fb  = document.getElementById(`pfb${i}`);
+  const val = norm(inp.value);
+  const ok  = pracData[i].answers.some(a => norm(a) === val);
+  inp.classList.remove('ok','err');
+  if (ok) {
+    inp.classList.add('ok');
+    fb.className = 'inline-fb show ok';
+    fb.textContent = '✅ Правильно! Отлично!';
+    pts.prac[i] = 1;
+  } else {
+    inp.classList.add('err');
+    fb.className = 'inline-fb show err';
+    fb.textContent = `❌ Неверно. Подсказка: ${pracData[i].hint}. Ответ: ${pracData[i].answers[0]}`;
+    pts.prac[i] = 0;
+  }
+  updateProg();
+}
+
+// ═══════════════════════════════════════════
+//  ERROR BLOCK
+// ═══════════════════════════════════════════
+let errDone = false;
+function checkErr(el, isOk) {
+  if (errDone) return;
+  errDone = true;
+  document.querySelectorAll('.err-opt').forEach(o=>o.classList.add('locked'));
+  const expl = document.getElementById('errExpl');
+  if (isOk) {
+    el.classList.add('ok');
+    expl.className = 'err-expl show';
+    expl.innerHTML = '✅ <strong>Верно!</strong> Если Катя <em>старше на k лет</em>, то к возрасту Маши нужно <strong>прибавить</strong> k, а не вычитать. Правильное выражение: <span style="font-family:\'Fira Code\',monospace;color:var(--green)">m + k</span>.';
+    pts.err = 1;
+  } else {
+    el.classList.add('err');
+    document.querySelectorAll('.err-opt')[2].classList.add('ok');
+    expl.className = 'err-expl show';
+    expl.innerHTML = '❌ Не совсем. <strong>Правильный ответ — В.</strong> Ошибка в знаке: «старше» означает сложение, а не вычитание. Правильно: <span style="font-family:\'Fira Code\',monospace;color:var(--green)">m + k</span>.';
+    pts.err = 0;
+  }
+  updateProg();
+}
+
+// ═══════════════════════════════════════════
+//  MINI TASK
+// ═══════════════════════════════════════════
+function checkMini() {
+  const inp = document.getElementById('miniInp');
+  const fb  = document.getElementById('miniFb');
+  const val = norm(inp.value);
+  // 3x + 2(x+5) = 3x + 2x + 10 = 5x + 10
+  const answers = ['5x+10','5x + 10','3x+2(x+5)','3x+2*(x+5)'];
+  const ok = answers.some(a => norm(a) === val);
+  inp.classList.remove('ok','err');
+  if (ok) {
+    inp.classList.add('ok');
+    fb.className = 'inline-fb show ok';
+    fb.textContent = '✅ Правильно! 3·x + 2·(x+5) = 3x + 2x + 10 = 5x + 10. Отлично!';
+    pts.mini = 1;
+  } else {
+    inp.classList.add('err');
+    fb.className = 'inline-fb show err';
+    fb.textContent = '❌ Неверно. Ручка стоит (x+5). Итого: 3x + 2(x+5) = 5x + 10';
+    pts.mini = 0;
+  }
+  updateProg();
+}
+
+// ═══════════════════════════════════════════
+//  SCORE
+// ═══════════════════════════════════════════
+function showScore() {
+  const t = total();
+  const sec = document.getElementById('scoreSection');
+  sec.style.display = 'block';
+  sec.scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('scoreN').textContent = t;
+  setTimeout(()=>{
+    document.getElementById('scoreBar').style.width = (t/10*100)+'%';
+  }, 120);
+  let msg, sub;
+  if (t>=9)      { msg='🏆 Превосходно!';      sub='Ты блестяще знаешь тему!'; }
+  else if (t>=7) { msg='👍 Хорошая работа!';   sub='Ещё немного практики — и отлично!'; }
+  else if (t>=5) { msg='📖 Неплохо!';          sub='Повтори теорию и попробуй снова.'; }
+  else           { msg='💪 Не сдавайся!';      sub='Перечитай теорию внимательно.'; }
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreSub').textContent = sub;
+  const n = document.getElementById('sName').value.trim();
+  const k = document.getElementById('sClass').value.trim();
+  let who = '';
+  if (n) who += n;
+  if (k) who += (who ? ', ' : '') + k + ' класс';
+  document.getElementById('scoreWho').textContent = who;
+}
+
+// ═══════════════════════════════════════════
+//  REFLECTION
+// ═══════════════════════════════════════════
+function pickEmoji(el, msg) {
+  document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('picked'));
+  el.classList.add('picked');
+  document.getElementById('reflMsg').textContent = msg;
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+buildMatch();
+buildQuiz();
+buildPrac();
+</script>
+</body>
+</html>
